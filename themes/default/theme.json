@@ -1,0 +1,10 @@
+{
+    "name":        "Default",
+    "slug":        "default",
+    "description": "The official SwiftCart storefront theme. Clean, minimal, mobile-first.",
+    "version":     "1.0.0",
+    "author":      "SwiftCart",
+    "author_url":  "https://github.com/swiftcart",
+    "tags":        ["minimal", "clean", "responsive"],
+    "preview":     null
+}

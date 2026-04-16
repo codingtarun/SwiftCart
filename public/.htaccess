@@ -1,0 +1,155 @@
+# ============================================================
+
+# SwiftCart — Apache Configuration for the public/ web root
+
+# ============================================================
+
+#
+
+# WHAT IS THIS FILE?
+
+# ------------------
+
+# .htaccess is a configuration file that Apache (the web server)
+
+# reads before handing a request to PHP. It lets us control how
+
+# Apache behaves for this specific folder.
+
+#
+
+# WHY DO WE NEED IT?
+
+# ------------------
+
+# When a browser requests /product/blue-shoes, Apache looks for a
+
+# real file or folder called "product/blue-shoes" on disk. It won't
+
+# find one. Without this file, every URL except "/" would return 404.
+
+# We use URL rewriting to send ALL requests to index.php and let
+
+# PHP decide what to do with the URL.
+
+#
+
+# IMPORTANT: This file only works if Apache has mod_rewrite enabled.
+
+# On shared hosting it's almost always on. Locally: enable it in
+
+# your Apache config or use Docker (which we set up already).
+
+# ============================================================
+
+# ------------------------------------------------------------
+
+# TURN OFF MULTIVIEWS
+
+# ------------------------------------------------------------
+
+# MultiViews is an Apache feature that tries to "guess" what file
+
+# you meant when you request a URL that doesn't exactly match.
+
+# Example: requesting /home might serve /home.php automatically.
+
+# We don't want that — we want full control over routing in PHP.
+
+# The minus (-) means "turn this option OFF".
+
+Options -MultiViews
+
+# ------------------------------------------------------------
+
+# TURN ON URL REWRITING
+
+# ------------------------------------------------------------
+
+# This activates mod_rewrite for this folder.
+
+# Without this line, none of the RewriteCond / RewriteRule
+
+# lines below would do anything.
+
+RewriteEngine On
+
+# ------------------------------------------------------------
+
+# CONDITION 1: Only rewrite if the request is NOT a real file
+
+# ------------------------------------------------------------
+
+# %{REQUEST_FILENAME} = the full path on disk of what was requested
+
+# !-f = NOT a file (the ! means NOT, -f means "is a real file")
+
+#
+
+# Example: /public/assets/css/style.css IS a real file on disk.
+
+# This condition is FALSE for it, so the rewrite does NOT happen.
+
+# Apache serves the CSS file directly — fast, correct.
+
+#
+
+# Example: /product/blue-shoes is NOT a real file on disk.
+
+# This condition is TRUE, so we continue to check Condition 2.
+
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# ------------------------------------------------------------
+
+# CONDITION 2: Only rewrite if the request is NOT a real folder
+
+# ------------------------------------------------------------
+
+# !-d = NOT a directory (-d means "is a real directory")
+
+#
+
+# Both conditions must be TRUE for the rewrite rule to fire.
+
+# This protects real asset folders like /public/assets/ from
+
+# being incorrectly routed through PHP.
+
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# ------------------------------------------------------------
+
+# THE REWRITE RULE — send everything to index.php
+
+# ------------------------------------------------------------
+
+# This only runs if BOTH conditions above are TRUE (not a real
+
+# file AND not a real folder).
+
+#
+
+# ^ = match the beginning of any URL (matches everything)
+
+# index.php = rewrite the request to this file
+
+# [L] = "Last rule" — stop processing any further rewrite rules
+
+#
+
+# The URL in the browser bar does NOT change. The browser still
+
+# shows /product/blue-shoes. Only Apache internally forwards the
+
+# request to index.php. PHP then reads the original URL and
+
+# decides what to do with it (that's the Router's job).
+
+RewriteRule ^ index.php [L]
+
+# It wouldn't just route incorrectly — Apache would send the CSS request through
+
+# index.php, which would return PHP HTML output instead of CSS. The browser would # receive something like <!DOCTYPE html>... when it expected body { margin: 0; }. # Your entire site styling would break silently. The two RewriteCond guards
+
+# prevent exactly this.

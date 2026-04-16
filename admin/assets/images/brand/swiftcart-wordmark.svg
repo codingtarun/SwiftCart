@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80" width="400" height="80">
+
+  <!-- Swift -->
+  <text x="0" y="58"
+        font-family="Arial Black, 'Segoe UI', system-ui, sans-serif"
+        font-size="58" font-weight="800" letter-spacing="-2" fill="#1E3A5F">Swift</text>
+
+  <!-- Cart -->
+  <text x="172" y="58"
+        font-family="Arial Black, 'Segoe UI', system-ui, sans-serif"
+        font-size="58" font-weight="800" letter-spacing="-2" fill="#F59E0B">Cart</text>
+
+  <!-- Tagline -->
+  <text x="2" y="76"
+        font-family="Arial, 'Segoe UI', system-ui, sans-serif"
+        font-size="12" font-weight="600" letter-spacing="2.5" fill="#6B7280">FAST STORES FOR SMALL BUSINESS</text>
+
+</svg>

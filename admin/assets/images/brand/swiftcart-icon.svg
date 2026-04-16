@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+
+  <!-- Speed lines left -->
+  <rect x="0"  y="52" width="36" height="5"   rx="2.5" fill="#F59E0B" opacity="1"  />
+  <rect x="5"  y="42" width="26" height="3"   rx="1.5" fill="#F59E0B" opacity="0.7"/>
+  <rect x="5"  y="66" width="26" height="3"   rx="1.5" fill="#F59E0B" opacity="0.7"/>
+  <rect x="12" y="32" width="16" height="2"   rx="1"   fill="#F59E0B" opacity="0.4"/>
+  <rect x="12" y="76" width="16" height="2"   rx="1"   fill="#F59E0B" opacity="0.4"/>
+  <rect x="18" y="24" width="10" height="1.5" rx="0.75" fill="#F59E0B" opacity="0.2"/>
+  <rect x="18" y="84" width="10" height="1.5" rx="0.75" fill="#F59E0B" opacity="0.2"/>
+
+  <!-- Badge -->
+  <rect x="40" y="4" width="76" height="112" rx="20" fill="#1E3A5F"/>
+  <rect x="40" y="4" width="46" height="44"  rx="20" fill="white" opacity="0.06"/>
+  <rect x="112" y="20" width="4" height="80" rx="2" fill="#F59E0B"/>
+
+  <!-- Cart outline -->
+  <path d="M56 52 L98 52 L93 82 L61 82 Z" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="56" y1="52" x2="56" y2="40" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  <line x1="56" y1="40" x2="72" y2="40" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  <line x1="63" y1="87" x2="92" y2="87" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Wheels -->
+  <circle cx="67"  cy="95" r="8" fill="none" stroke="white" stroke-width="3.5"/>
+  <circle cx="67"  cy="95" r="2.5" fill="#F59E0B"/>
+  <circle cx="90"  cy="95" r="8" fill="none" stroke="white" stroke-width="3.5"/>
+  <circle cx="90"  cy="95" r="2.5" fill="#F59E0B"/>
+
+  <!-- Items in cart -->
+  <rect x="63" y="57" width="9"  height="8"  rx="2" fill="#F59E0B" opacity="0.9"/>
+  <rect x="75" y="55" width="8"  height="10" rx="2" fill="#F59E0B" opacity="0.7"/>
+  <rect x="86" y="58" width="7"  height="7"  rx="2" fill="#F59E0B" opacity="0.5"/>
+
+  <!-- Lightning bolt top-right -->
+  <polygon points="100,12 95,25 100,23 96,36 105,21 100,23" fill="#F59E0B"/>
+
+</svg>

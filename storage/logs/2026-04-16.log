@@ -1,0 +1,11 @@
+[2026-04-16 09:59:04] RuntimeException: Testing the error handler! in /home/tarun-chauhan/Desktop/Apps/SwiftCart/core/bootstrap.php on line 65
+[2026-04-16 09:59:16] RuntimeException: Testing the error handler! in /home/tarun-chauhan/Desktop/Apps/SwiftCart/core/bootstrap.php on line 65
+[2026-04-16 10:08:47] ErrorException: require(/home/tarun-chauhan/Desktop/Apps/SwiftCart/routes/api.php): Failed to open stream: No such file or directory in /home/tarun-chauhan/Desktop/Apps/SwiftCart/core/App.php on line 45
+[2026-04-16 10:08:48] ErrorException: require(/home/tarun-chauhan/Desktop/Apps/SwiftCart/routes/api.php): Failed to open stream: No such file or directory in /home/tarun-chauhan/Desktop/Apps/SwiftCart/core/App.php on line 45
+[2026-04-16 11:31:58] ErrorException: require(/home/tarun-chauhan/Desktop/Apps/SwiftCart/admin/views/pages/settings/general.php): Failed to open stream: No such file or directory in /home/tarun-chauhan/Desktop/Apps/SwiftCart/admin/views/pages/settings.php on line 15
+[2026-04-16 11:32:04] ErrorException: require(/home/tarun-chauhan/Desktop/Apps/SwiftCart/admin/views/pages/settings/general.php): Failed to open stream: No such file or directory in /home/tarun-chauhan/Desktop/Apps/SwiftCart/admin/views/pages/settings.php on line 15
+[2026-04-16 11:32:52] ErrorException: Core\Config::reload(): Implicitly marking parameter $file as nullable is deprecated, the explicit nullable type must be used instead in /home/tarun-chauhan/Desktop/Apps/SwiftCart/core/Config.php on line 74
+[2026-04-16 11:53:19] RuntimeException: View [pages/products] not found in theme [default] or default theme. in /home/tarun-chauhan/Desktop/Apps/SwiftCart/core/View.php on line 110
+[2026-04-16 11:54:25] RuntimeException: View [pages/categories] not found in theme [default] or default theme. in /home/tarun-chauhan/Desktop/Apps/SwiftCart/core/View.php on line 110
+[2026-04-16 11:57:04] RuntimeException: View [pages/contact] not found in theme [default] or default theme. in /home/tarun-chauhan/Desktop/Apps/SwiftCart/core/View.php on line 110
+[2026-04-16 11:57:07] RuntimeException: View [pages/about] not found in theme [default] or default theme. in /home/tarun-chauhan/Desktop/Apps/SwiftCart/core/View.php on line 110
