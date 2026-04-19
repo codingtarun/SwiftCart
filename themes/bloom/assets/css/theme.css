@@ -1,0 +1,339 @@
+/* ============================================================
+   Bloom — Beauty / Cosmetics Soft Theme
+   Varela Round + Nunito Sans · Rose/lavender pastels · Rounded
+   ============================================================ */
+
+:root {
+    /* Brand */
+    --color-navy:    #7C3AED;
+    --color-primary: #DB2777;
+    --color-cta:     #DB2777;
+    --color-amber:   #DB2777;
+
+    /* Surfaces — warm pastels */
+    --bg-page:    #FFFBFC;
+    --bg-subtle:  #FFF1F5;
+    --bg-section: #FDE7EF;
+
+    /* Borders */
+    --border:        #FCD5E3;
+    --border-strong: #F9A8C9;
+
+    /* Text */
+    --text-primary:   #1F0B15;
+    --text-secondary: #6D4C5E;
+    --text-muted:     #B08DA0;
+
+    /* Buttons — rose */
+    --btn-bg:    #DB2777;
+    --btn-text:  #FFFFFF;
+    --btn-hover: #BE185D;
+
+    /* Status */
+    --status-green:    #059669;
+    --status-green-bg: #ECFDF5;
+    --status-amber:    #D97706;
+    --status-amber-bg: #FFFBEB;
+    --status-red:      #E11D48;
+    --status-red-bg:   #FFF1F2;
+
+    /* Typography */
+    --font-heading: 'Varela Round', system-ui, sans-serif;
+    --font:         'Nunito Sans', system-ui, -apple-system, sans-serif;
+
+    /* Radius — very rounded */
+    --radius-sm: 6px;
+    --radius:    10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+    --radius-full: 9999px;
+
+    /* Shadow — soft, pinkish */
+    --shadow-sm: 0 1px 4px rgb(219 39 119 / 0.06);
+    --shadow:    0 4px 12px rgb(219 39 119 / 0.08), 0 2px 4px rgb(219 39 119 / 0.04);
+    --shadow-lg: 0 12px 28px rgb(219 39 119 / 0.1), 0 4px 8px rgb(219 39 119 / 0.06);
+}
+
+
+/* ── Header — white with rose accent ──────────────────────────────────── */
+
+.site-header {
+    background: var(--bg-page);
+    border-bottom: 1px solid var(--border);
+}
+
+.site-header.is-scrolled {
+    box-shadow: 0 2px 16px rgb(219 39 119 / 0.08);
+}
+
+.site-header__nav a:hover {
+    background: var(--bg-subtle);
+}
+
+.site-header__nav a.is-active {
+    color: var(--color-primary);
+}
+
+.site-header__nav a.is-active::after {
+    background: var(--color-primary);
+}
+
+.hdr-cart-badge {
+    background: var(--color-primary);
+}
+
+
+/* ── Hero — soft gradient ─────────────────────────────────────────────── */
+
+.hero {
+    background: linear-gradient(135deg, #FFFBFC 0%, #FDE7EF 40%, #F3E8FF 100%);
+    padding: var(--space-16) 0;
+}
+
+.hero__eyebrow {
+    color: var(--color-primary);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.hero__heading-accent {
+    color: var(--color-primary);
+}
+
+.hero__placeholder {
+    background: linear-gradient(135deg, #F9A8C9 0%, #C084FC 50%, #DB2777 100%);
+    border-radius: var(--radius-xl);
+}
+
+.hero__placeholder::before {
+    background: #fff;
+    opacity: 0.15;
+    border-radius: 50%;
+}
+
+.hero__placeholder::after {
+    background: #FDE68A;
+    opacity: 0.12;
+}
+
+.hero__trust svg {
+    color: var(--color-primary);
+}
+
+
+/* ── Announce bar — rose ──────────────────────────────────────────────── */
+
+.announce-bar {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+
+/* ── Section styling ──────────────────────────────────────────────────── */
+
+.section-title {
+    color: var(--text-primary);
+}
+
+.section--gray {
+    background: var(--bg-subtle);
+}
+
+
+/* ── Category cards — rounded, pastel ─────────────────────────────────── */
+
+.category-card {
+    border-radius: var(--radius-xl);
+    border-color: var(--border);
+}
+
+.category-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+}
+
+.category-card__icon {
+    border-radius: 50%;
+}
+
+
+/* ── Product cards — rounded, soft ────────────────────────────────────── */
+
+.product-card {
+    border-radius: var(--radius-xl);
+    border-color: var(--border);
+}
+
+.product-card:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: var(--border-strong);
+}
+
+.product-card__image {
+    background: var(--bg-subtle);
+}
+
+.btn {
+    border-radius: var(--radius-full);
+}
+
+.btn--primary {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.btn--primary:hover {
+    background: var(--btn-hover);
+    border-color: var(--btn-hover);
+}
+
+.btn--amber {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.product-badge {
+    border-radius: var(--radius-full);
+}
+
+
+/* ── Promo banner — lavender gradient ─────────────────────────────────── */
+
+.promo-banner {
+    background: linear-gradient(135deg, #7C3AED, #DB2777);
+}
+
+.promo-banner__heading {
+    color: #fff;
+}
+
+.promo-banner__sub {
+    color: rgba(255,255,255,0.75);
+}
+
+.promo-banner .btn--amber {
+    background: #fff;
+    color: var(--color-primary);
+    border-color: #fff;
+}
+
+
+/* ── Why-us cards ─────────────────────────────────────────────────────── */
+
+.why-item__icon {
+    background: var(--bg-subtle);
+    color: var(--color-primary);
+    border-radius: 50%;
+}
+
+
+/* ── Forms — soft rose focus ──────────────────────────────────────────── */
+
+.form-input,
+.form-select,
+.form-textarea {
+    border-radius: var(--radius);
+    border-color: var(--border);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(219,39,119,0.1);
+}
+
+
+/* ── Auth pages — soft bg ─────────────────────────────────────────────── */
+
+.auth-page {
+    background: linear-gradient(135deg, var(--bg-subtle), #F3E8FF);
+}
+
+.auth-card {
+    border-radius: var(--radius-xl);
+    border-color: var(--border);
+}
+
+.auth-card__icon {
+    background: var(--bg-subtle);
+    color: var(--color-primary);
+    border-radius: 50%;
+}
+
+
+/* ── Footer — soft ────────────────────────────────────────────────────── */
+
+.site-footer {
+    background: #1F0B15;
+    color: rgba(255,255,255,0.6);
+    border-top: none;
+}
+
+.site-footer__logo {
+    filter: brightness(0) invert(1);
+}
+
+.site-footer__col-title {
+    color: var(--color-primary);
+}
+
+.site-footer__links a {
+    color: rgba(255,255,255,0.5);
+}
+
+.site-footer__links a:hover {
+    color: #fff;
+}
+
+.site-footer__newsletter {
+    border-top-color: rgba(255,255,255,0.08);
+    border-bottom-color: rgba(255,255,255,0.08);
+}
+
+.site-footer__bottom {
+    border-top-color: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.35);
+}
+
+.newsletter-input {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.1);
+    color: #fff;
+    border-radius: var(--radius-full);
+}
+
+.site-footer .btn--primary {
+    border-radius: var(--radius-full);
+}
+
+
+/* ── Scroll-to-top — rose ─────────────────────────────────────────────── */
+
+.scroll-top-btn:hover {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+}
+
+
+/* ── Mobile nav — soft ────────────────────────────────────────────────── */
+
+.mobile-nav__panel {
+    border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+}
+
+
+/* ── Cart drawer — soft ───────────────────────────────────────────────── */
+
+.cart-drawer__panel {
+    border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+}
+
+
+/* ── Wishlist heart — pink ────────────────────────────────────────────── */
+
+[data-wishlist].is-active svg {
+    fill: var(--color-primary);
+    stroke: var(--color-primary);
+}

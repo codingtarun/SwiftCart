@@ -1,0 +1,10 @@
+{
+    "name":        "Bloom",
+    "slug":        "bloom",
+    "description": "Soft beauty theme. Varela Round headings, pastel rose and lavender palette, rounded cards. Ideal for cosmetics, skincare, and wellness stores.",
+    "version":     "1.0.0",
+    "author":      "SwiftCart",
+    "author_url":  "https://github.com/swiftcart",
+    "tags":        ["beauty", "cosmetics", "soft", "pastel", "feminine", "wellness"],
+    "preview":     null
+}

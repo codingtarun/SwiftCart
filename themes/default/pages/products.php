@@ -1,79 +1,89 @@
 <?php
 /**
- * Products listing — Maison Eden layout
+ * Products listing — Maison Eden
  * Placeholder data; replace with DB queries once models are wired.
  */
 
-$pageTitle = 'All Objects';
+$pageTitle = 'The catalogue.';
 
-$tags = ['All', 'New', 'Edition', 'Living', 'Table', 'Shelf'];
-$activeTag = e($_GET['tag'] ?? 'All');
-
-$sortOptions = [
-    'featured'  => 'Featured',
-    'new'       => 'Newest',
-    'price-asc' => 'Price: low–high',
-    'price-desc'=> 'Price: high–low',
+$categories = [
+    ['key'=>'all',              'label'=>'The Index',   'count'=>8],
+    ['key'=>'Throws & Textiles','label'=>'Textiles',    'count'=>2],
+    ['key'=>'Ceramics',         'label'=>'Ceramics',    'count'=>1],
+    ['key'=>'Furniture',        'label'=>'Furniture',   'count'=>1],
+    ['key'=>'Apothecary',       'label'=>'Apothecary',  'count'=>1],
+    ['key'=>'Tableware',        'label'=>'Tableware',   'count'=>1],
+    ['key'=>'Workwear',         'label'=>'Workwear',    'count'=>1],
 ];
-$activeSort = e($_GET['sort'] ?? 'featured');
+
+$activeFilter = $_GET['cat'] ?? 'all';
+$activeSort   = $_GET['sort'] ?? 'curator';
 
 $products = [
-    ['id'=>1, 'name'=>'Linen Throw No. 04',       'slug'=>'linen-throw-04',      'price'=>12900,'original_price'=>null, 'badge'=>'New',     'image'=>null,'image_hover'=>null],
-    ['id'=>2, 'name'=>'Brass Candlestick Pair',    'slug'=>'brass-candlestick',   'price'=>8400, 'original_price'=>null, 'badge'=>null,      'image'=>null,'image_hover'=>null],
-    ['id'=>3, 'name'=>'Handthrown Bowl, Smoke',    'slug'=>'bowl-smoke',          'price'=>6200, 'original_price'=>7800, 'badge'=>'Edition', 'image'=>null,'image_hover'=>null],
-    ['id'=>4, 'name'=>'Oak Tray, Large',            'slug'=>'oak-tray-large',      'price'=>9500, 'original_price'=>null, 'badge'=>null,      'image'=>null,'image_hover'=>null],
-    ['id'=>5, 'name'=>'Linen Cushion, Bone',       'slug'=>'cushion-bone',        'price'=>5400, 'original_price'=>null, 'badge'=>null,      'image'=>null,'image_hover'=>null],
-    ['id'=>6, 'name'=>'Marble Coaster Set',         'slug'=>'marble-coasters',     'price'=>4800, 'original_price'=>6000, 'badge'=>'Sale',    'image'=>null,'image_hover'=>null],
-    ['id'=>7, 'name'=>'Wax Taper Bundle',           'slug'=>'wax-tapers',          'price'=>2200, 'original_price'=>null, 'badge'=>null,      'image'=>null,'image_hover'=>null],
-    ['id'=>8, 'name'=>'Glass Bud Vase',             'slug'=>'glass-bud-vase',      'price'=>3600, 'original_price'=>null, 'badge'=>'New',     'image'=>null,'image_hover'=>null],
-    ['id'=>9, 'name'=>'Ceramic Pour-Over',          'slug'=>'ceramic-pour-over',   'price'=>7200, 'original_price'=>null, 'badge'=>null,      'image'=>null,'image_hover'=>null],
-    ['id'=>10,'name'=>'Wool Blanket, Graphite',     'slug'=>'wool-blanket-graphite','price'=>18500,'original_price'=>22000,'badge'=>'Sale',   'image'=>null,'image_hover'=>null],
-    ['id'=>11,'name'=>'Rattan Bread Basket',        'slug'=>'rattan-bread-basket', 'price'=>3100, 'original_price'=>null, 'badge'=>null,      'image'=>null,'image_hover'=>null],
-    ['id'=>12,'name'=>'Beeswax Pillar Candle',      'slug'=>'beeswax-pillar',      'price'=>1800, 'original_price'=>null, 'badge'=>'New',     'image'=>null,'image_hover'=>null],
+    ['id'=>1,'name'=>'Linen Sorrento',      'italic'=>'Sorrento',      'slug'=>'linen-sorrento',    'price'=>184,'currency'=>'USD','tag'=>'New',        'category'=>'Throws & Textiles','origin'=>'Puglia, IT',     'image'=>null,'image_hover'=>null],
+    ['id'=>2,'name'=>'Terra Vessel №04',    'italic'=>'Vessel №04',    'slug'=>'terra-vessel-04',   'price'=>96, 'currency'=>'USD','tag'=>'Edition of 40','category'=>'Ceramics',        'origin'=>'Oaxaca, MX',    'image'=>null,'image_hover'=>null],
+    ['id'=>3,'name'=>'Oak Reading Stool',   'italic'=>'Reading Stool', 'slug'=>'oak-reading-stool', 'price'=>420,'currency'=>'USD','tag'=>null,          'category'=>'Furniture',        'origin'=>'Suffolk, UK',   'image'=>null,'image_hover'=>null],
+    ['id'=>4,'name'=>'Bergamot & Fig',      'italic'=>'Bergamot & Fig','slug'=>'bergamot-fig',      'price'=>48, 'currency'=>'USD','tag'=>'Bestseller',  'category'=>'Apothecary',       'origin'=>'Cornwall, UK',  'image'=>null,'image_hover'=>null],
+    ['id'=>5,'name'=>'Etna Glass Carafe',   'italic'=>'Etna Carafe',   'slug'=>'etna-carafe',       'price'=>128,'currency'=>'USD','tag'=>null,          'category'=>'Tableware',        'origin'=>'Murano, IT',    'image'=>null,'image_hover'=>null],
+    ['id'=>6,'name'=>'Atelier Apron',       'italic'=>'Atelier',       'slug'=>'atelier-apron',     'price'=>78, 'currency'=>'USD','tag'=>null,          'category'=>'Workwear',         'origin'=>'Okayama, JP',   'image'=>null,'image_hover'=>null],
+    ['id'=>7,'name'=>'Bronze Letter Opener','italic'=>'Letter Opener', 'slug'=>'bronze-letter-opener','price'=>64,'currency'=>'USD','tag'=>null,         'category'=>'Desk',             'origin'=>'Kyoto, JP',     'image'=>null,'image_hover'=>null],
+    ['id'=>8,'name'=>'Rye Wool Blanket',    'italic'=>'Rye',           'slug'=>'rye-wool-blanket',  'price'=>245,'currency'=>'USD','tag'=>'Limited',     'category'=>'Throws & Textiles','origin'=>'W. Yorkshire, UK','image'=>null,'image_hover'=>null],
 ];
 
-$total = count($products);
+// Apply category filter
+$list = $activeFilter === 'all'
+    ? $products
+    : array_values(array_filter($products, fn($p) => $p['category'] === $activeFilter));
+
+// Apply sort
+if ($activeSort === 'low')  usort($list, fn($a,$b) => $a['price'] - $b['price']);
+if ($activeSort === 'high') usort($list, fn($a,$b) => $b['price'] - $a['price']);
+
+$total = count($list);
 ?>
 
-<!-- ── LISTING HEAD ──────────────────────────────────────────────── -->
+<!-- ── LISTING HEAD ──────────────────────────────────────────── -->
 <div class="listing-head">
-    <h1>Objects</h1>
-    <p><?= $total ?> items</p>
+    <div class="lh-left">
+        <div class="crumbs">Index / <span style="color:var(--ink)">Objects</span></div>
+        <h1>The <span class="it">catalogue.</span></h1>
+    </div>
+    <div class="lh-right">
+        Every piece currently in the index — filtered by room or sorted by price.
+        Editions are marked. Stock is singular; when a piece is gone, it is gone.
+    </div>
 </div>
 
-<!-- ── TOOLBAR ──────────────────────────────────────────────────── -->
+<!-- ── TOOLBAR ───────────────────────────────────────────────── -->
 <div class="toolbar" data-toolbar>
-
-    <div class="toolbar-tags" role="list" aria-label="Filter by tag">
-        <?php foreach ($tags as $tag): ?>
-        <a href="<?= url('products' . ($tag !== 'All' ? '?tag=' . urlencode(strtolower($tag)) : '')) ?>"
-           class="tag-pill<?= (strtolower($activeTag) === strtolower($tag) || ($tag === 'All' && $activeTag === 'All')) ? ' is-active' : '' ?>"
-           data-filter-tag="<?= e(strtolower($tag)) ?>"
-           role="listitem"><?= e($tag) ?></a>
+    <div class="filters">
+        <?php foreach ($categories as $cat): ?>
+        <button class="<?= $activeFilter === $cat['key'] ? 'active' : '' ?>"
+                data-filter-cat="<?= e($cat['key']) ?>">
+            <?= e($cat['label']) ?>
+            <span style="opacity:.5;margin-left:4px"><?= str_pad((string)$cat['count'], 2, '0', STR_PAD_LEFT) ?></span>
+        </button>
         <?php endforeach ?>
     </div>
-
-    <div class="toolbar-sort">
-        <label for="sc-sort" class="sr-only">Sort by</label>
+    <div class="right">
+        <span><?= str_pad((string)$total, 2, '0', STR_PAD_LEFT) ?> objects</span>
+        <span style="opacity:.4">·</span>
+        <label for="sc-sort">Sort</label>
         <select id="sc-sort" data-sort-select>
-            <?php foreach ($sortOptions as $val => $label): ?>
-            <option value="<?= e($val) ?>"<?= $activeSort === $val ? ' selected' : '' ?>>
-                <?= e($label) ?>
-            </option>
-            <?php endforeach ?>
+            <option value="curator" <?= $activeSort === 'curator' ? 'selected' : '' ?>>Curator's</option>
+            <option value="low"     <?= $activeSort === 'low'     ? 'selected' : '' ?>>Price · low</option>
+            <option value="high"    <?= $activeSort === 'high'    ? 'selected' : '' ?>>Price · high</option>
         </select>
     </div>
-
 </div>
 
-<!-- ── PRODUCT GRID ──────────────────────────────────────────────── -->
+<!-- ── GRID ──────────────────────────────────────────────────── -->
 <div class="grid-4" id="sc-product-grid" data-product-grid>
-    <?php foreach ($products as $p): ?>
+    <?php foreach ($list as $p): ?>
     <?php require __DIR__ . '/../components/product-card.php'; ?>
     <?php endforeach ?>
 </div>
 
-<!-- ── PAGINATION (static placeholder) ─────────────────────────── -->
 <nav class="pagination" aria-label="Pagination">
-    <span class="page-info">Showing 1–<?= $total ?> of <?= $total ?> objects</span>
+    Showing 1–<?= $total ?> of <?= $total ?> objects
 </nav>

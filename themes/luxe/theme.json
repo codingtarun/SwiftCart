@@ -1,0 +1,10 @@
+{
+    "name":        "Luxe",
+    "slug":        "luxe",
+    "description": "Editorial fashion theme. Playfair Display serif headings, dark header, gold accents. Perfect for clothing, accessories, and luxury brands.",
+    "version":     "1.0.0",
+    "author":      "SwiftCart",
+    "author_url":  "https://github.com/swiftcart",
+    "tags":        ["fashion", "luxury", "editorial", "dark-header", "serif"],
+    "preview":     null
+}

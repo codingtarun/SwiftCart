@@ -19,12 +19,39 @@ $total    = $subtotal;
     </div>
 </div>
 
+<!-- Checkout Step Progress -->
+<div class="container" style="padding-top: var(--space-6);">
+    <div class="checkout-steps">
+        <div class="checkout-step is-complete">
+            <div class="checkout-step__circle">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 8l4 4 8-8"/></svg>
+            </div>
+            <span class="checkout-step__label">Cart</span>
+        </div>
+        <div class="checkout-step__line is-complete"></div>
+        <div class="checkout-step is-active">
+            <div class="checkout-step__circle">2</div>
+            <span class="checkout-step__label">Details</span>
+        </div>
+        <div class="checkout-step__line"></div>
+        <div class="checkout-step">
+            <div class="checkout-step__circle">3</div>
+            <span class="checkout-step__label">Payment</span>
+        </div>
+        <div class="checkout-step__line"></div>
+        <div class="checkout-step">
+            <div class="checkout-step__circle">4</div>
+            <span class="checkout-step__label">Confirm</span>
+        </div>
+    </div>
+</div>
+
 <div class="container checkout-layout">
 
     <!-- ── FORM ─────────────────────────────────────────────────────────── -->
     <div class="checkout-form-col">
 
-        <form action="<?= url('checkout/place') ?>" method="POST">
+        <form action="<?= url('checkout/place') ?>" method="POST" data-validate>
             <input type="hidden" name="_csrf" value="">
 
             <!-- Contact -->

@@ -9,3 +9,11 @@
 [2026-04-16 11:54:25] RuntimeException: View [pages/categories] not found in theme [default] or default theme. in /home/tarun-chauhan/Desktop/Apps/SwiftCart/core/View.php on line 110
 [2026-04-16 11:57:04] RuntimeException: View [pages/contact] not found in theme [default] or default theme. in /home/tarun-chauhan/Desktop/Apps/SwiftCart/core/View.php on line 110
 [2026-04-16 11:57:07] RuntimeException: View [pages/about] not found in theme [default] or default theme. in /home/tarun-chauhan/Desktop/Apps/SwiftCart/core/View.php on line 110
+[2026-04-16 15:16:36] ParseError: syntax error, unexpected end of file in /home/tarun-chauhan/Desktop/Apps/SwiftCart/themes/default/pages/cart.php on line 141
+[2026-04-16 15:31:34] ErrorException: Constant ROOT already defined in /home/tarun-chauhan/Desktop/Apps/SwiftCart/admin/index.php on line 14
+[2026-04-16 15:31:51] ErrorException: Constant ROOT already defined in /home/tarun-chauhan/Desktop/Apps/SwiftCart/admin/index.php on line 14
+[2026-04-16 15:31:55] ErrorException: Constant ROOT already defined in /home/tarun-chauhan/Desktop/Apps/SwiftCart/admin/index.php on line 14
+[2026-04-16 15:31:58] ErrorException: Constant ROOT already defined in /home/tarun-chauhan/Desktop/Apps/SwiftCart/admin/index.php on line 14
+[2026-04-16 15:32:17] ErrorException: Constant ROOT already defined in /home/tarun-chauhan/Desktop/Apps/SwiftCart/admin/index.php on line 14
+[2026-04-16 15:32:27] ErrorException: Constant ROOT already defined in /home/tarun-chauhan/Desktop/Apps/SwiftCart/admin/index.php on line 14
+[2026-04-16 15:32:49] TypeError: App\Controllers\AdminController::index(): Argument #1 ($request) must be of type App\Controllers\Request, Core\Request given, called in /home/tarun-chauhan/Desktop/Apps/SwiftCart/core/Router.php on line 172 in /home/tarun-chauhan/Desktop/Apps/SwiftCart/app/Controllers/AdminController.php on line 18

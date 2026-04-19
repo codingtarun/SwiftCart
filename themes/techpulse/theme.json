@@ -1,0 +1,10 @@
+{
+    "name":        "TechPulse",
+    "slug":        "techpulse",
+    "description": "Dark-mode tech theme. Neon blue accents, Orbitron headings, card-heavy layout. Built for electronics, gadgets, and gaming stores.",
+    "version":     "1.0.0",
+    "author":      "SwiftCart",
+    "author_url":  "https://github.com/swiftcart",
+    "tags":        ["electronics", "tech", "dark-mode", "modern", "gaming"],
+    "preview":     null
+}

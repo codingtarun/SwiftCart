@@ -52,3 +52,9 @@ $router->get('/sitemap',  'StaticController@sitemap');
 
 // ── NEWSLETTER ───────────────────────────────────────────────────────────────
 $router->post('/newsletter/subscribe', 'StaticController@newsletter');
+
+// ── ADMIN ────────────────────────────────────────────────────────────────
+$router->get('/admin',          'AdminController@index');
+$router->get('/admin/login',    'AdminController@login');
+$router->post('/admin/login',   'AdminController@handleLogin');
+$router->get('/admin/logout',   'AdminController@logout');

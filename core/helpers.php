@@ -85,6 +85,22 @@ function money(float $amount): string
 }
 
 
+// ── theme_asset() — RESOLVE THEME ASSET URL ─────────────────────────────────
+//
+// Builds a URL to a file inside the active theme's assets/ folder.
+// Theme assets live in themes/{name}/assets/ — NOT in public/.
+// The front controller intercepts /theme-assets/* requests and serves
+// the file from the correct theme directory.
+//
+// Usage: theme_asset('css/theme.css')  → '/theme-assets/css/theme.css'
+//        theme_asset('js/slider.js')   → '/theme-assets/js/slider.js'
+
+function theme_asset(string $path): string
+{
+    return '/theme-assets/' . ltrim($path, '/');
+}
+
+
 // ── dd() — DUMP AND DIE ───────────────────────────────────────────────────────
 //
 // Debugging tool. Dumps any number of variables with formatting and stops execution.

@@ -59,6 +59,9 @@ const Search = {
             return;
         }
 
+        // Show loading shimmer
+        this._showLoading();
+
         try {
             const res  = await fetch(`/api/search?q=${encodeURIComponent(term)}`, {
                 headers: { 'Accept': 'application/json' },
@@ -77,6 +80,21 @@ const Search = {
             // Silent fail — don't disrupt the user
             this._clearResults();
         }
+    },
+
+    _showLoading() {
+        const shimmer = Array.from({ length: 3 }, () => `
+            <div class="search-result search-result--shimmer">
+                <div class="search-result__img skeleton" style="width:40px;height:40px;"></div>
+                <div class="search-result__info">
+                    <span class="skeleton" style="width:140px;height:14px;display:block;margin-bottom:6px;"></span>
+                    <span class="skeleton" style="width:60px;height:12px;display:block;"></span>
+                </div>
+            </div>
+        `).join('');
+
+        this._results.innerHTML = shimmer;
+        this._results.hidden = false;
     },
 
     _renderResults(products) {
@@ -101,7 +119,14 @@ const Search = {
 
     _renderEmpty(term) {
         this._results.innerHTML = `
-            <p class="search-empty">No results for "<strong>${this._escape(term)}</strong>"</p>
+            <div class="search-empty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                    <path d="M8 11h6"/>
+                </svg>
+                <p>No results for "<strong>${this._escape(term)}</strong>"</p>
+                <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Try a different search term</p>
+            </div>
         `;
         this._results.hidden = false;
     },

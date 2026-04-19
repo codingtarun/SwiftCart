@@ -193,6 +193,9 @@ class Router
 
     private function notFound(Response $response): void
     {
-        $response->send('<h1>404 — Page not found</h1>', 404);
+        $html = (new View())->render('pages/404', [
+            'pageTitle' => 'Page Not Found — SwiftCart',
+        ]);
+        $response->send($html, 404);
     }
 }

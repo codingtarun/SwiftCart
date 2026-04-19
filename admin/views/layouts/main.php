@@ -75,7 +75,7 @@
                 <span class="sc-avatar"><?= e(strtoupper(substr($adminUser['name'] ?? 'A', 0, 2))) ?></span>
                 <span class="sc-topbar__username"><?= e($adminUser['name'] ?? 'Admin') ?></span>
 
-                <a href="/admin?action=logout" class="sc-btn--logout">
+                <a href="/admin/logout" class="sc-btn--logout">
                     <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5">
                         <path d="M5 7.5h8M11 5.5l2 2-2 2"/>
                         <path d="M9 4V2H1v11h8v-2"/>

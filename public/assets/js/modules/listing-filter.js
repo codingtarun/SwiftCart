@@ -1,8 +1,7 @@
 /**
- * ListingFilter — tag filter pills + sort select on the products listing page.
- *
- * Responds to [data-filter-tag] clicks and [data-sort-select] changes.
- * Updates the URL via History API (no full reload), then re-fetches the grid.
+ * ListingFilter — category filter buttons + sort select.
+ * Uses .active class (Maison Eden toolbar convention).
+ * Updates URL via History API, re-fetches grid on state change.
  */
 const ListingFilter = {
 
@@ -12,17 +11,16 @@ const ListingFilter = {
         this._grid = document.getElementById('sc-product-grid');
         if (!this._grid) return;
 
-        // Tag pill clicks
+        // Category filter buttons
         document.addEventListener('click', e => {
-            const pill = e.target.closest('[data-filter-tag]');
-            if (!pill) return;
+            const btn = e.target.closest('[data-filter-cat]');
+            if (!btn) return;
             e.preventDefault();
-
-            const tag = pill.dataset.filterTag;
-            this._applyFilter({ tag: tag === 'all' ? null : tag });
+            const cat = btn.dataset.filterCat;
+            this._applyFilter({ cat: cat === 'all' ? null : cat });
         });
 
-        // Sort select change
+        // Sort select
         const sortSelect = document.querySelector('[data-sort-select]');
         if (sortSelect) {
             sortSelect.addEventListener('change', () => {
@@ -30,7 +28,6 @@ const ListingFilter = {
             });
         }
 
-        // Browser back / forward
         window.addEventListener('popstate', () => {
             this._fetchGrid(new URLSearchParams(window.location.search));
         });
@@ -38,52 +35,39 @@ const ListingFilter = {
 
     _applyFilter(params) {
         const url = new URL(window.location.href);
-
-        Object.entries(params).forEach(([key, value]) => {
-            if (value) url.searchParams.set(key, value);
-            else url.searchParams.delete(key);
+        Object.entries(params).forEach(([k, v]) => {
+            if (v) url.searchParams.set(k, v);
+            else url.searchParams.delete(k);
         });
-
         history.pushState({}, '', url.toString());
+        this._syncButtons(url.searchParams.get('cat'));
         this._fetchGrid(url.searchParams);
-        this._syncPills(url.searchParams.get('tag'));
     },
 
     async _fetchGrid(params) {
         if (!this._grid) return;
-
         this._grid.style.opacity = '0.5';
         this._grid.style.pointerEvents = 'none';
-
         try {
             const url = new URL(window.location.pathname, window.location.origin);
             params.forEach((v, k) => url.searchParams.set(k, v));
             url.searchParams.set('_partial', 'grid');
-
-            const res = await fetch(url.toString(), {
-                headers: { 'X-Requested-With': 'XMLHttpRequest' },
-            });
-
-            if (res.ok) {
-                const html = await res.text();
-                this._grid.innerHTML = html;
-            }
+            const res = await fetch(url.toString(), { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+            if (res.ok) this._grid.innerHTML = await res.text();
         } catch {
-            // Silently ignore — full page still works
+            // silent — full page still works
         } finally {
             this._grid.style.opacity = '';
             this._grid.style.pointerEvents = '';
         }
     },
 
-    _syncPills(activeTag) {
-        document.querySelectorAll('[data-filter-tag]').forEach(pill => {
-            const tag = pill.dataset.filterTag;
-            const isActive = activeTag
-                ? tag === activeTag
-                : tag === 'all';
-            pill.classList.toggle('is-active', isActive);
-            pill.setAttribute('aria-current', isActive ? 'true' : 'false');
+    _syncButtons(activeCat) {
+        document.querySelectorAll('[data-filter-cat]').forEach(btn => {
+            const isActive = activeCat
+                ? btn.dataset.filterCat === activeCat
+                : btn.dataset.filterCat === 'all';
+            btn.classList.toggle('active', isActive);
         });
     },
 };

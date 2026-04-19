@@ -81,7 +81,25 @@ const AdminNav = {
     },
 };
 
-document.addEventListener('DOMContentLoaded', () => AdminNav.init());
+document.addEventListener('DOMContentLoaded', () => {
+    AdminNav.init();
+    TopbarScroll.init();
+});
+
+
+/**
+ * Topbar scroll shadow — adds .is-scrolled when page scrolls past 4px.
+ */
+const TopbarScroll = {
+    init() {
+        const topbar = document.querySelector('.sc-topbar');
+        if (!topbar) return;
+
+        const update = () => topbar.classList.toggle('is-scrolled', window.scrollY > 4);
+        update();
+        window.addEventListener('scroll', update, { passive: true });
+    },
+};
 
 
 /**
@@ -131,4 +149,30 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.querySelector('[data-chart]')) {
         import('/assets/js/charts.js').then(m => m.default.init());
     }
+});
+
+
+/**
+ * Admin password toggle (login page).
+ */
+document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('click', e => {
+        const btn = e.target.closest('.sc-password-toggle');
+        if (!btn) return;
+
+        const wrap  = btn.closest('.sc-password-field');
+        const input = wrap?.querySelector('input');
+        if (!input) return;
+
+        const isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+
+        const eyeOpen   = btn.querySelector('.sc-eye-open');
+        const eyeClosed = btn.querySelector('.sc-eye-closed');
+        if (eyeOpen)   eyeOpen.style.display   = isPassword ? 'none' : 'block';
+        if (eyeClosed) eyeClosed.style.display  = isPassword ? 'block' : 'none';
+
+        btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        input.focus();
+    });
 });

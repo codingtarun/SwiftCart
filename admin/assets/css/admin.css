@@ -103,7 +103,12 @@
     padding: 0;
 }
 
-html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+}
 
 body {
     font-family: var(--font);
@@ -118,6 +123,42 @@ a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font-family: inherit; font-size: inherit; }
 img, svg { display: block; max-width: 100%; }
 ul, ol { list-style: none; }
+
+/* Kill 300ms mobile tap delay */
+a, button, input, select, textarea, [role="button"] {
+    touch-action: manipulation;
+}
+
+/* Cursor pointer on all interactive elements */
+button, a, select, [role="button"],
+label[for], input[type="checkbox"], input[type="radio"] {
+    cursor: pointer;
+}
+
+/* Focus-visible ring — keyboard users only */
+:focus-visible {
+    outline: 2px solid var(--btn-primary-bg);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+:focus:not(:focus-visible) { outline: none; }
+
+/* Tabular figures on numbers */
+.sc-stat__value,
+.sc-table__amount,
+.sc-chart-legend-pct {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion — respect user preference */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
 
 
 /* ── 3. LAYOUT ────────────────────────────────────────────────────────────── */
@@ -150,6 +191,16 @@ ul, ol { list-style: none; }
     align-items: center;
     padding: 0 var(--space-6);
     gap: var(--space-4);
+    transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+
+/* Scroll shadow — JS adds .is-scrolled */
+.sc-topbar.is-scrolled {
+    border-bottom-color: transparent;
+    box-shadow: 0 2px 12px rgb(0 0 0 / 0.06);
+}
+[data-theme="dark"] .sc-topbar.is-scrolled {
+    box-shadow: 0 2px 16px rgb(0 0 0 / 0.35);
 }
 
 .sc-topbar__left {
@@ -521,6 +572,13 @@ ul, ol { list-style: none; }
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     padding: var(--space-5) var(--space-6);
+    transition: box-shadow 200ms ease, transform 200ms ease, border-color 200ms ease;
+}
+
+.sc-stat:hover {
+    box-shadow: var(--shadow);
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
 }
 
 .sc-stat__label {
@@ -596,7 +654,8 @@ ul, ol { list-style: none; }
 }
 
 .sc-table tbody tr:last-child td { border-bottom: none; }
-.sc-table tbody tr:hover td      { background: var(--bg-hover); }
+.sc-table tbody tr td { transition: background var(--transition); }
+.sc-table tbody tr:hover td { background: var(--bg-hover); }
 
 .sc-table__id     { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); }
 .sc-table__amount { font-variant-numeric: tabular-nums; font-weight: 500; }
@@ -697,6 +756,11 @@ ul, ol { list-style: none; }
     width: 32px;
     height: 32px;
     justify-content: center;
+}
+
+/* Press feedback */
+.sc-btn:active:not(:disabled) {
+    transform: scale(0.97);
 }
 
 /* Disabled state — same for all variants */
@@ -1597,7 +1661,79 @@ ul, ol { list-style: none; }
 }
 
 
-/* ── 22. RESPONSIVE ──────────────────────────────────────────────────────── */
+/* ── 22. POLISH & MICRO-ANIMATIONS ──────────────────────────────────────── */
+
+/* Card subtle hover */
+.sc-card {
+    transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+.sc-card:hover {
+    border-color: var(--border-strong);
+}
+
+.sc-chart-card {
+    transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+.sc-chart-card:hover {
+    border-color: var(--border-strong);
+}
+
+/* Staggered entrance for stat cards */
+.sc-stat {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: sc-fade-up 350ms ease forwards;
+}
+.sc-stat:nth-child(1) { animation-delay: 0ms; }
+.sc-stat:nth-child(2) { animation-delay: 60ms; }
+.sc-stat:nth-child(3) { animation-delay: 120ms; }
+.sc-stat:nth-child(4) { animation-delay: 180ms; }
+
+@keyframes sc-fade-up {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Staggered entrance for chart cards & table */
+.sc-chart-card,
+.sc-table-wrap {
+    opacity: 0;
+    animation: sc-fade-up 400ms ease forwards;
+    animation-delay: 250ms;
+}
+
+/* Active subnav indicator — bottom line */
+.sc-subnav-item.is-active {
+    position: relative;
+}
+.sc-subnav-item.is-active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: var(--space-2);
+    right: var(--space-2);
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 1px;
+}
+
+/* Nav item press scale */
+.sc-nav-item:active {
+    transform: scale(0.95);
+}
+
+/* Smooth theme transition on bg/border */
+body,
+.sc-topbar,
+.sc-stat,
+.sc-card,
+.sc-chart-card,
+.sc-table-wrap,
+.sc-footer {
+    transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease;
+}
+
+
+/* ── 23. RESPONSIVE ──────────────────────────────────────────────────────── */
 /*
  * Breakpoints
  *   tablet  : max 1024px  — hide labels, compress spacing
@@ -1737,5 +1873,125 @@ ul, ol { list-style: none; }
     /* Modal: full width on mobile */
     .sc-modal {
         max-width: 100%;
+    }
+}
+
+
+/* ── 24. ADMIN LOGIN PAGE ────────────────────────────────────────────────── */
+
+.sc-login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-6);
+    background: var(--bg-hover);
+}
+
+.sc-login-card {
+    background: var(--bg-page);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    padding: var(--space-8);
+    width: 100%;
+    max-width: 400px;
+
+    /* Entrance animation */
+    animation: sc-fade-up 400ms ease;
+}
+
+.sc-login-card__logo {
+    display: block;
+    text-align: center;
+    margin-bottom: var(--space-6);
+}
+
+.sc-login-card__logo img {
+    display: inline-block;
+}
+
+.sc-login-card__title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-align: center;
+    margin-bottom: var(--space-1);
+}
+
+.sc-login-card__sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: var(--space-6);
+}
+
+.sc-login-card__forgot {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.sc-login-card__forgot:hover {
+    color: var(--text-primary);
+}
+
+.sc-login-card__footer {
+    text-align: center;
+    padding-top: var(--space-5);
+    margin-top: var(--space-6);
+    border-top: 1px solid var(--border);
+}
+
+.sc-login-card__back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.sc-login-card__back:hover {
+    color: var(--text-primary);
+}
+
+/* Password toggle inside admin login */
+.sc-password-field {
+    position: relative;
+}
+
+.sc-password-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: color var(--transition);
+}
+
+.sc-password-toggle:hover {
+    color: var(--text-primary);
+}
+
+.sc-password-toggle svg {
+    width: 16px;
+    height: 16px;
+}
+
+@media (max-width: 480px) {
+    .sc-login-card {
+        padding: var(--space-6);
     }
 }

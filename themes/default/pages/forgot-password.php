@@ -15,7 +15,7 @@
         <h1 class="auth-card__title">Reset your password</h1>
         <p class="auth-card__sub">Enter your email and we'll send a reset link</p>
 
-        <form action="<?= url('forgot-password') ?>" method="POST" class="auth-form">
+        <form action="<?= url('forgot-password') ?>" method="POST" class="auth-form" data-validate>
             <input type="hidden" name="_csrf" value="">
 
             <div class="form-group">

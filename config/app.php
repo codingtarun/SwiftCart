@@ -9,7 +9,7 @@ declare(strict_types=1);
  */
 return [
     'name' => 'SwiftCart',
-    'url' => 'http://127.0.0.1:8001',
+    'url' => 'http://127.0.0.1:8000',
     'debug' => true,              // set to false in production — NEVER true on a live store
     'timezone' => 'Asia/Kolkata',
     'theme' => 'default',

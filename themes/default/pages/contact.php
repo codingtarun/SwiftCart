@@ -19,7 +19,7 @@
         </div>
         <?php endif ?>
 
-        <form action="<?= url('contact') ?>" method="POST" class="contact-form">
+        <form action="<?= url('contact') ?>" method="POST" class="contact-form" data-validate>
             <input type="hidden" name="_csrf" value="">
 
             <div class="form-row form-row--2">

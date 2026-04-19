@@ -1,70 +1,57 @@
 <?php
 /**
- * Product detail page — Maison Eden PDP layout
+ * Product detail page — Maison Eden PDP
  * Placeholder data; replace with DB query once models are wired.
  */
 
 $product = [
-    'id'             => 1,
-    'name'           => 'Handthrown Bowl, Smoke',
-    'slug'           => 'bowl-smoke',
-    'price'          => 6200,
-    'original_price' => 7800,
-    'badge'          => 'Edition',
-    'sku'            => 'HB-SM-001',
-    'stock'          => 8,
-    'description'    => 'Each bowl is thrown by hand in our partner studio in Oaxaca. No two are alike — the smoke-firing process creates unpredictable surface variations that deepen with use and age. Intended for daily life.',
-    'details'        => [
-        'Dimensions'  => '∅ 18 cm × 7 cm h',
-        'Material'    => 'Stoneware, smoke-fired',
-        'Origin'      => 'Oaxaca, Mexico',
-        'Finish'      => 'Natural, unglazed interior',
-        'Care'        => 'Hand wash only',
-    ],
-    'sizes'          => [],
-    'colors'         => ['Smoke', 'Ash', 'Bone'],
-    'images'         => [null, null, null, null],
-    'category'       => 'Table',
-    'category_slug'  => 'table',
+    'id'        => 2,
+    'name'      => 'Terra Vessel №04',
+    'italic'    => 'Vessel №04',
+    'slug'      => 'terra-vessel-04',
+    'price'     => 96,
+    'currency'  => 'USD',
+    'tag'       => 'Edition of 40',
+    'category'  => 'Ceramics',
+    'origin'    => 'Oaxaca, MX',
+    'materials' => 'Red earthenware',
+    'desc'      => 'Hand-thrown from a grogged red clay, pit-fired and finished unglazed. Each piece carries the maker\'s thumbprint. Made by Ana Moreno in the hills outside Oaxaca.',
+    'colors'    => ['#B8542B', '#8B5A3C', '#1A1814'],
+    'sizes'     => ['Small', 'Medium', 'Large'],
+    'images'    => [null, null, null, null],
+    'stock_note'=> '23 of 40 remain',
 ];
 
 $related = [
-    ['id'=>6, 'name'=>'Marble Coaster Set',  'slug'=>'marble-coasters',  'price'=>4800, 'original_price'=>6000, 'badge'=>'Sale', 'image'=>null,'image_hover'=>null],
-    ['id'=>7, 'name'=>'Wax Taper Bundle',    'slug'=>'wax-tapers',       'price'=>2200, 'original_price'=>null, 'badge'=>null,   'image'=>null,'image_hover'=>null],
-    ['id'=>8, 'name'=>'Glass Bud Vase',      'slug'=>'glass-bud-vase',   'price'=>3600, 'original_price'=>null, 'badge'=>'New',  'image'=>null,'image_hover'=>null],
-    ['id'=>9, 'name'=>'Ceramic Pour-Over',   'slug'=>'ceramic-pour-over','price'=>7200, 'original_price'=>null, 'badge'=>null,   'image'=>null,'image_hover'=>null],
+    ['id'=>1,'name'=>'Linen Sorrento',   'italic'=>'Sorrento',    'slug'=>'linen-sorrento',  'price'=>184,'currency'=>'USD','tag'=>'New',   'category'=>'Throws & Textiles','origin'=>'Puglia, IT',    'image'=>null,'image_hover'=>null],
+    ['id'=>5,'name'=>'Etna Glass Carafe','italic'=>'Etna Carafe', 'slug'=>'etna-carafe',     'price'=>128,'currency'=>'USD','tag'=>null,    'category'=>'Tableware',        'origin'=>'Murano, IT',    'image'=>null,'image_hover'=>null],
+    ['id'=>4,'name'=>'Bergamot & Fig',   'italic'=>'Bergamot & Fig','slug'=>'bergamot-fig',  'price'=>48, 'currency'=>'USD','tag'=>'Bestseller','category'=>'Apothecary',   'origin'=>'Cornwall, UK',  'image'=>null,'image_hover'=>null],
+    ['id'=>6,'name'=>'Atelier Apron',    'italic'=>'Atelier',     'slug'=>'atelier-apron',   'price'=>78, 'currency'=>'USD','tag'=>null,    'category'=>'Workwear',         'origin'=>'Okayama, JP',   'image'=>null,'image_hover'=>null],
 ];
 
 $pageTitle = e($product['name']);
-
-$discount = $product['original_price'] && $product['original_price'] > $product['price']
-    ? round((1 - $product['price'] / $product['original_price']) * 100)
-    : null;
 ?>
 
-<!-- ── PDP ───────────────────────────────────────────────────────── -->
-<section class="pdp">
+<!-- ── PDP ───────────────────────────────────────────────────── -->
+<div class="pdp">
 
     <!-- Gallery -->
     <div class="pdp-gallery" data-pdp-gallery>
 
-        <div class="pdp-thumbs" role="list">
-            <?php foreach ($product['images'] as $i => $img): ?>
-            <button class="pdp-thumb<?= $i === 0 ? ' is-active' : '' ?>"
-                    data-pdp-thumb
-                    data-img="<?= e($img ?? '') ?>"
-                    aria-label="View image <?= $i + 1 ?>"
-                    role="listitem">
-                <div class="thumb-placeholder"></div>
-            </button>
-            <?php endforeach ?>
+        <div class="pdp-img-main" data-pdp-main
+             <?= !empty($product['images'][0]) ? 'style="background-image:url(' . e($product['images'][0]) . ')"' : '' ?>>
         </div>
 
-        <div class="pdp-main" data-pdp-main>
-            <div class="main-placeholder" aria-hidden="true"></div>
-            <?php if (!empty($product['badge'])): ?>
-            <span class="badge pdp-badge"><?= e($product['badge']) ?></span>
-            <?php endif ?>
+        <div class="pdp-thumbs">
+            <?php foreach ($product['images'] as $i => $img): ?>
+            <div class="pdp-thumb<?= $i === 0 ? ' active' : '' ?>"
+                 data-pdp-thumb
+                 data-img="<?= e($img ?? '') ?>"
+                 <?= $img ? 'style="background-image:url(' . e($img) . ')"' : '' ?>
+                 role="button" tabindex="0"
+                 aria-label="View image <?= $i + 1 ?>">
+            </div>
+            <?php endforeach ?>
         </div>
 
     </div>
@@ -72,58 +59,63 @@ $discount = $product['original_price'] && $product['original_price'] > $product[
     <!-- Info panel -->
     <div class="pdp-info">
 
-        <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
-            <a href="<?= url() ?>">Home</a>
-            <span aria-hidden="true">/</span>
-            <a href="<?= url('products?tag=' . urlencode(strtolower($product['category']))) ?>">
-                <?= e($product['category']) ?>
-            </a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page"><?= e($product['name']) ?></span>
-        </nav>
-
-        <h1 class="pdp-name"><?= e($product['name']) ?></h1>
-
-        <div class="pdp-price">
-            <span class="pdp-price-now"><?= money($product['price']) ?></span>
-            <?php if ($product['original_price']): ?>
-            <span class="pdp-price-was"><?= money($product['original_price']) ?></span>
-            <?php endif ?>
-            <?php if ($discount): ?>
-            <span class="badge badge--sale">−<?= $discount ?>%</span>
-            <?php endif ?>
+        <div class="pdp-bread">
+            <a href="<?= url() ?>">Index</a>
+            <span class="sep">/</span>
+            <a href="<?= url('products') ?>">Objects</a>
+            <span class="sep">/</span>
+            <span><?= e($product['category']) ?></span>
         </div>
 
-        <p class="pdp-desc"><?= e($product['description']) ?></p>
+        <h1 class="pdp-name">
+            <?= e(implode(' ', array_slice(explode(' ', $product['name']), 0, -1))) ?>
+            <span class="it"><?= e(explode(' ', $product['italic'])[ count(explode(' ', $product['italic'])) - 1 ]) ?></span>
+        </h1>
 
-        <!-- Colour selector -->
+        <div class="pdp-sub"><?= e(strtolower($product['category'])) ?> · <?= e($product['origin']) ?></div>
+
+        <div class="pdp-row">
+            <span class="lbl">Price</span>
+            <span class="val"><?= e($product['currency']) ?> <?= e($product['price']) ?></span>
+        </div>
+        <div class="pdp-row bot">
+            <span class="lbl">Stock</span>
+            <span class="val" style="font-size:16px;font-family:var(--serif);font-style:italic;color:var(--ink-soft)">
+                <?= e($product['stock_note']) ?>
+            </span>
+        </div>
+
+        <!-- Colour swatches -->
         <?php if (!empty($product['colors'])): ?>
-        <div class="pdp-option" data-pdp-option="color">
-            <div class="pdp-option-label">
-                Finish: <strong data-selected-color><?= e($product['colors'][0]) ?></strong>
+        <div class="pdp-section" data-pdp-option="color">
+            <div class="head">
+                <span>Finish</span>
+                <span><?= count($product['colors']) ?> options</span>
             </div>
-            <div class="pdp-swatches">
+            <div class="swatches">
                 <?php foreach ($product['colors'] as $i => $color): ?>
-                <button class="swatch<?= $i === 0 ? ' is-active' : '' ?>"
-                        data-swatch="<?= e($color) ?>"
-                        aria-label="<?= e($color) ?>"
-                        aria-pressed="<?= $i === 0 ? 'true' : 'false' ?>">
-                    <?= e($color) ?>
-                </button>
+                <div class="swatch<?= $i === 0 ? ' active' : '' ?>"
+                     data-swatch="<?= e($color) ?>"
+                     style="background:<?= e($color) ?>"
+                     role="button" tabindex="0"
+                     aria-label="Colour <?= $i + 1 ?>">
+                </div>
                 <?php endforeach ?>
             </div>
         </div>
         <?php endif ?>
 
-        <!-- Size selector -->
+        <!-- Sizes -->
         <?php if (!empty($product['sizes'])): ?>
-        <div class="pdp-option" data-pdp-option="size">
-            <div class="pdp-option-label">Size</div>
-            <div class="pdp-sizes">
+        <div class="pdp-section" data-pdp-option="size">
+            <div class="head">
+                <span>Size</span>
+                <span>Guide →</span>
+            </div>
+            <div class="sizes">
                 <?php foreach ($product['sizes'] as $i => $size): ?>
-                <button class="size-btn<?= $i === 0 ? ' is-active' : '' ?>"
-                        data-size="<?= e($size) ?>"
-                        aria-pressed="<?= $i === 0 ? 'true' : 'false' ?>">
+                <button class="size-btn<?= $i === 0 ? ' active' : '' ?>"
+                        data-size="<?= e($size) ?>">
                     <?= e($size) ?>
                 </button>
                 <?php endforeach ?>
@@ -131,39 +123,49 @@ $discount = $product['original_price'] && $product['original_price'] > $product[
         </div>
         <?php endif ?>
 
-        <!-- Add to cart -->
-        <button class="pdp-atc"
-                data-add-to-cart="<?= e($product['id']) ?>"
-                data-product-name="<?= e($product['name']) ?>"
-                data-product-price="<?= e($product['price']) ?>"
-                <?= $product['stock'] === 0 ? 'disabled aria-disabled="true"' : '' ?>>
-            <?= $product['stock'] === 0 ? 'Out of stock' : 'Add to cart' ?>
-        </button>
+        <!-- Add to basket -->
+        <div class="pdp-add">
+            <div class="pdp-qty">
+                <button data-qty-dec aria-label="Decrease quantity">−</button>
+                <span data-qty-val>1</span>
+                <button data-qty-inc aria-label="Increase quantity">+</button>
+            </div>
+            <button class="pdp-add-btn"
+                    data-add-to-cart="<?= e($product['id']) ?>"
+                    data-product-name="<?= e($product['italic']) ?>"
+                    data-product-price="<?= e($product['price']) ?>">
+                <span>Add to basket</span>
+                <span><?= e($product['currency']) ?> <?= e($product['price']) ?></span>
+            </button>
+        </div>
 
-        <?php if ($product['stock'] > 0 && $product['stock'] <= 5): ?>
-        <p class="pdp-stock-warn">Only <?= $product['stock'] ?> left</p>
-        <?php endif ?>
+        <p class="pdp-desc"><?= e($product['desc']) ?></p>
 
-        <!-- Details accordion -->
-        <details class="pdp-details">
-            <summary>Details &amp; care</summary>
-            <dl>
-                <?php foreach ($product['details'] as $label => $value): ?>
-                <dt><?= e($label) ?></dt>
-                <dd><?= e($value) ?></dd>
-                <?php endforeach ?>
-            </dl>
-        </details>
+        <div class="pdp-features">
+            <div class="pdp-feature">
+                <div class="h">Origin</div>
+                <div class="v"><?= e($product['origin']) ?></div>
+            </div>
+            <div class="pdp-feature">
+                <div class="h">Material</div>
+                <div class="v"><?= e($product['materials']) ?></div>
+            </div>
+            <div class="pdp-feature">
+                <div class="h">Ships in</div>
+                <div class="v">3–5 days</div>
+            </div>
+        </div>
 
     </div>
 
-</section>
+</div>
 
-<!-- ── RELATED ───────────────────────────────────────────────────── -->
-<section class="section-gap">
+<!-- ── RELATED ───────────────────────────────────────────────── -->
+<section class="section">
     <div class="section-head">
-        <div class="section-label">You may also like</div>
-        <h2 class="section-title">From the same room</h2>
+        <div class="num">§ — Also in the room</div>
+        <div class="title">You might <span class="it">notice</span></div>
+        <div class="meta">Curator's pairings</div>
     </div>
     <div class="grid-4">
         <?php foreach ($related as $p): ?>

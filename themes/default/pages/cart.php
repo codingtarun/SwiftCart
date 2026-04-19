@@ -21,6 +21,24 @@ $total    = $subtotal + $shipping;
 
     <!-- ── ITEMS ───────────────────────────────────────────────────────── -->
     <div class="cart-items-col">
+
+        <?php if (empty($cartItems)): ?>
+        <!-- Empty cart state -->
+        <div class="cart-empty">
+            <svg class="cart-empty__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                <path d="M3 6h18"/>
+                <path d="M16 10a4 4 0 01-8 0"/>
+            </svg>
+            <h1 class="cart-empty__title">Your cart is empty</h1>
+            <p class="cart-empty__text">Looks like you haven't added anything yet. Browse our products and find something you love.</p>
+            <div class="cart-empty__actions">
+                <a href="<?= url('products') ?>" class="btn btn--primary btn--lg">Start shopping</a>
+                <a href="<?= url('account/wishlist') ?>" class="btn btn--secondary btn--lg">View wishlist</a>
+            </div>
+        </div>
+        <?php else: ?>
+
         <h1 class="cart-title">Your Cart <span class="cart-title__count"><?= count($cartItems) ?> items</span></h1>
 
         <div class="cart-table">
@@ -32,7 +50,7 @@ $total    = $subtotal + $shipping;
             </div>
 
             <?php foreach ($cartItems as $item): ?>
-            <div class="cart-table__row">
+            <div class="cart-table__row" data-cart-row="<?= e($item['id']) ?>">
                 <!-- Image + name -->
                 <div class="cart-table__product">
                     <a href="<?= url('product/' . $item['slug']) ?>" class="cart-table__img">
@@ -46,7 +64,9 @@ $total    = $subtotal + $shipping;
                         <a href="<?= url('product/' . $item['slug']) ?>" class="cart-table__product-name">
                             <?= e($item['name']) ?>
                         </a>
-                        <button class="cart-table__remove" data-remove-from-cart="<?= e($item['id']) ?>">
+                        <button class="cart-table__remove"
+                                data-remove-from-cart="<?= e($item['id']) ?>"
+                                data-product-name="<?= e($item['name']) ?>">
                             Remove
                         </button>
                     </div>
@@ -116,5 +136,7 @@ $total    = $subtotal + $shipping;
             </div>
         </div>
     </div>
+
+    <?php endif ?>
 
 </div>
