@@ -166,9 +166,15 @@ Only override what you change. Everything else falls back to default.
 
 ---
 
+## Performance is a product feature — read these before writing code
+
+- `.claude/rules/performance-rules.md` — the five pillars, non-negotiable
+- `.claude/context/performance-budget.md` — hard numbers every PR is measured against
+- `.claude/architecture/page-cache.md` — the biggest single perf win, fully specced
+
 ## Read the detailed docs in this folder
 
-- `.claude/architecture/` — database schema, request lifecycle, JS modules
-- `.claude/rules/` — PHP rules, JS rules, security rules, naming conventions
-- `.claude/context/` — brand info, roadmap, what's built vs what's planned
+- `.claude/architecture/` — database schema, request lifecycle, JS modules, page cache
+- `.claude/rules/` — PHP, JS, security, performance rules, naming conventions
+- `.claude/context/` — brand info, roadmap, performance budget, what's built vs planned
 - `.claude/commands/` — slash commands for common tasks
