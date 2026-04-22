@@ -1,114 +1,144 @@
-<!-- ── CONTACT ─────────────────────────────────────────────────────────────── -->
-<div class="page-hero page-hero--light">
-    <div class="container">
-        <h1 class="page-hero__title">Get in Touch</h1>
-        <p class="page-hero__sub">We're here to help. Send us a message and we'll get back to you within one business day.</p>
+<?php $img = fn(string $f) => theme_asset('images/' . $f); ?>
+<section class="hero">
+    <div class="hero-left">
+        <div>
+            <div class="hero-eyebrow">
+                <span class="num">Correspondence</span>
+                <span>By letter · by appointment</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="rule-inline"></span>Write to,<br>
+                <span class="it">or visit,</span><br>
+                <span class="accent it">the atelier.</span>
+            </h1>
+            <p class="hero-lede">We keep one desk at Chiltern Street and answer letters ourselves. No ticket queues, no auto-replies. Expect a reply within a working day.</p>
+        </div>
+        <div class="hero-meta">
+            <div class="col"><div class="label">Post</div><div class="val">12 Chiltern Street</div></div>
+            <div class="col"><div class="label">By phone</div><div class="val">+44 20 7183 4122</div></div>
+            <div class="col"><div class="label">Hours</div><div class="val">Mon–Sat</div></div>
+        </div>
     </div>
-</div>
+    <div class="hero-right">
+        <div class="hero-img" style="background-image: url('<?= $img('45218577.jpg') ?>');"></div>
+        <div class="hero-side-label">Marylebone · London · W1U 7QB</div>
+        <div class="hero-floating-card">
+            <div class="swatch"></div>
+            <div class="info">
+                <div class="name">By appointment</div>
+                <div class="desc">hello@maisoneden.co · Mon–Sat · 10–18</div>
+            </div>
+            <a class="arrow" href="mailto:hello@maisoneden.co" aria-label="Email us">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+            </a>
+        </div>
+    </div>
+</section>
 
-<div class="container contact-layout">
-
-    <!-- Contact form -->
-    <div class="contact-form-col">
-        <h2>Send a Message</h2>
+<section class="editorial">
+    <div class="editorial-text">
+        <div class="hero-eyebrow" style="margin-bottom:24px;">
+            <span class="num">§ Send a letter</span>
+            <span>Reply within a working day</span>
+        </div>
 
         <?php if (isset($_GET['sent'])): ?>
-        <div class="alert alert--success" style="margin-bottom:24px;">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8l4 4 8-8"/></svg>
-            Message sent! We'll get back to you within 24 hours.
-        </div>
-        <?php endif ?>
+            <blockquote class="quote" style="font-size:28px;">
+                Thank you. <span class="it">Your letter has been received</span> — we will reply shortly.
+            </blockquote>
+            <div class="by" style="margin-top:24px;">
+                <a class="notfound-secondary" href="<?= url('/') ?>" style="font-family:var(--mono);font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;">Return to the index →</a>
+            </div>
+        <?php else: ?>
+            <form class="sub-form" method="POST" action="<?= url('contact') ?>" style="flex-direction:column;align-items:stretch;gap:18px;max-width:none;">
+                <input type="hidden" name="_csrf" value="<?= e($_SESSION['csrf_token'] ?? '') ?>">
 
-        <form action="<?= url('contact') ?>" method="POST" class="contact-form" data-validate>
-            <input type="hidden" name="_csrf" value="">
-
-            <div class="form-row form-row--2">
-                <div class="form-group">
-                    <label class="form-label" for="name">Full Name <span class="required">*</span></label>
-                    <input type="text" id="name" name="name" class="form-input" required>
+                <div class="col"><div class="label">Name</div>
+                    <input name="name" required placeholder="Your name" style="background:transparent;border:0;border-bottom:1px solid var(--rule);padding:10px 0;font:400 16px/1.4 var(--serif);color:var(--ink);outline:none;width:100%;">
                 </div>
-                <div class="form-group">
-                    <label class="form-label" for="email">Email Address <span class="required">*</span></label>
-                    <input type="email" id="email" name="email" class="form-input" required>
+                <div class="col"><div class="label">Email</div>
+                    <input name="email" type="email" required placeholder="your.address@domain" style="background:transparent;border:0;border-bottom:1px solid var(--rule);padding:10px 0;font:400 16px/1.4 var(--serif);color:var(--ink);outline:none;width:100%;">
                 </div>
-            </div>
+                <div class="col"><div class="label">Subject</div>
+                    <select name="subject" required style="background:transparent;border:0;border-bottom:1px solid var(--rule);padding:10px 0;font:400 16px/1.4 var(--serif);color:var(--ink);outline:none;width:100%;">
+                        <option value="general">General enquiry</option>
+                        <option value="order">An order</option>
+                        <option value="workshop">Visiting the atelier</option>
+                        <option value="trade">Trade &amp; wholesale</option>
+                        <option value="press">Press &amp; journal</option>
+                    </select>
+                </div>
+                <div class="col"><div class="label">Letter</div>
+                    <textarea name="message" rows="6" required placeholder="A few lines will do." style="background:transparent;border:0;border-bottom:1px solid var(--rule);padding:10px 0;font:400 16px/1.5 var(--serif);color:var(--ink);outline:none;width:100%;resize:vertical;"></textarea>
+                </div>
 
-            <div class="form-group">
-                <label class="form-label" for="subject">Subject <span class="required">*</span></label>
-                <select id="subject" name="subject" class="form-select" required>
-                    <option value="">Choose a topic</option>
-                    <option>Order issue</option>
-                    <option>Shipping query</option>
-                    <option>Return / Refund</option>
-                    <option>Product question</option>
-                    <option>Account help</option>
-                    <option>Partnership / Business</option>
-                    <option>Other</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label class="form-label" for="message">Message <span class="required">*</span></label>
-                <textarea id="message" name="message" class="form-textarea" rows="5" required
-                          placeholder="Tell us how we can help…"></textarea>
-            </div>
-
-            <button type="submit" class="btn btn--primary btn--lg">Send Message</button>
-        </form>
+                <button type="submit" class="cart-btn" style="align-self:flex-start;margin-top:8px;">Send the letter
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+                </button>
+            </form>
+        <?php endif; ?>
     </div>
+    <div class="editorial-img" style="background-image: url('<?= $img('2b620af2.jpg') ?>');"></div>
+</section>
 
-    <!-- Contact info -->
-    <div class="contact-info-col">
-        <div class="contact-info-card">
-            <h3>Contact Details</h3>
-
-            <div class="contact-info-item">
-                <div class="contact-info-item__icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 0116.12 6h1.77"/><path d="M22 8a4 4 0 00-8 0c0 4 8 8 8 8"/>
-                    </svg>
-                </div>
-                <div>
-                    <div class="contact-info-item__label">Phone</div>
-                    <div class="contact-info-item__value">+91 1800-123-4567 (toll-free)</div>
-                    <div class="contact-info-item__hint">Mon–Sat, 9AM – 7PM IST</div>
-                </div>
-            </div>
-
-            <div class="contact-info-item">
-                <div class="contact-info-item__icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
-                    </svg>
-                </div>
-                <div>
-                    <div class="contact-info-item__label">Email</div>
-                    <div class="contact-info-item__value">support@swiftcart.in</div>
-                    <div class="contact-info-item__hint">We reply within 24 hours</div>
-                </div>
-            </div>
-
-            <div class="contact-info-item">
-                <div class="contact-info-item__icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
-                    </svg>
-                </div>
-                <div>
-                    <div class="contact-info-item__label">Address</div>
-                    <div class="contact-info-item__value">SwiftCart Technologies Pvt. Ltd.</div>
-                    <div class="contact-info-item__hint">4th Floor, Prestige Central, Brigade Road, Bengaluru 560001</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="contact-info-card" style="margin-top:16px;">
-            <h3>Quick Answers</h3>
-            <a href="<?= url('faq') ?>" class="contact-quick-link">→ Frequently Asked Questions</a>
-            <a href="<?= url('track') ?>" class="contact-quick-link">→ Track your order</a>
-            <a href="<?= url('returns') ?>" class="contact-quick-link">→ Returns & Refunds policy</a>
-            <a href="<?= url('shipping') ?>" class="contact-quick-link">→ Shipping information</a>
-        </div>
+<section class="section">
+    <div class="section-head">
+        <div class="num">§ Elsewhere</div>
+        <div class="title">Other <span class="it">ways to find us</span></div>
+        <div class="meta">Three desks · one letter</div>
     </div>
-
-</div>
+    <div class="grid-4">
+        <article class="card">
+            <div class="card-img">
+                <div class="img-layer" style="background-image: url('<?= $img('82e151b5.jpg') ?>');"></div>
+                <div class="img-layer alt" style="background-image: url('<?= $img('16d08610.jpg') ?>');"></div>
+            </div>
+            <div class="card-meta">
+                <div>
+                    <div class="card-name"><span class="it">Atelier visits</span></div>
+                    <div class="card-cat">Marylebone · by appointment</div>
+                </div>
+                <div class="card-price"><span class="currency">→</span></div>
+            </div>
+        </article>
+        <article class="card">
+            <div class="card-img">
+                <div class="img-layer" style="background-image: url('<?= $img('4ed91b0c.jpg') ?>');"></div>
+                <div class="img-layer alt" style="background-image: url('<?= $img('9a8849d6.jpg') ?>');"></div>
+            </div>
+            <div class="card-meta">
+                <div>
+                    <div class="card-name"><span class="it">Trade &amp; press</span></div>
+                    <div class="card-cat">press@maisoneden.co</div>
+                </div>
+                <div class="card-price"><span class="currency">→</span></div>
+            </div>
+        </article>
+        <article class="card">
+            <div class="card-img">
+                <div class="img-layer" style="background-image: url('<?= $img('06ab06bd.jpg') ?>');"></div>
+                <div class="img-layer alt" style="background-image: url('<?= $img('06ab06bd.jpg') ?>');"></div>
+            </div>
+            <div class="card-meta">
+                <div>
+                    <div class="card-name"><span class="it">Orders &amp; care</span></div>
+                    <div class="card-cat">care@maisoneden.co</div>
+                </div>
+                <div class="card-price"><span class="currency">→</span></div>
+            </div>
+        </article>
+        <article class="card">
+            <div class="card-img">
+                <div class="img-layer" style="background-image: url('<?= $img('ff63ec8b.jpg') ?>');"></div>
+                <div class="img-layer alt" style="background-image: url('<?= $img('d2991fbb.jpg') ?>');"></div>
+            </div>
+            <div class="card-meta">
+                <div>
+                    <div class="card-name"><span class="it">Workshop visits</span></div>
+                    <div class="card-cat">By invitation · twice a year</div>
+                </div>
+                <div class="card-price"><span class="currency">→</span></div>
+            </div>
+        </article>
+    </div>
+</section>
