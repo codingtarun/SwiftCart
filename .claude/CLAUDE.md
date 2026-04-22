@@ -171,6 +171,9 @@ Only override what you change. Everything else falls back to default.
 - `.claude/rules/performance-rules.md` — the five pillars, non-negotiable
 - `.claude/context/performance-budget.md` — hard numbers every PR is measured against
 - `.claude/architecture/page-cache.md` — the biggest single perf win, fully specced
+- `.claude/architecture/asset-pipeline.md` — no build step, hashed caching, image/font rules
+- `.claude/architecture/database-drivers.md` — MySQL default + SQLite optional, behind one PDO abstraction
+- `.claude/architecture/perf-middleware.md` — debug profiler + CLI budget checker
 
 ## Read the detailed docs in this folder
 
